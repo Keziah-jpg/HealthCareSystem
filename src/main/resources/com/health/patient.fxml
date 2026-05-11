@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.health.controller.PatientController"
+      prefWidth="1200" prefHeight="750">
+
+    <!-- SIDEBAR -->
+    <VBox styleClass="sidebar">
+
+        <!-- Header -->
+        <VBox styleClass="sidebar-header" spacing="4">
+            <Label text="✚ HealthCare" styleClass="sidebar-title"/>
+            <Label text="PATIENT PORTAL" styleClass="sidebar-role"/>
+            <Label fx:id="sidebarUsername" styleClass="sidebar-username"/>
+        </VBox>
+
+        <!-- Navigation -->
+        <VBox spacing="0" VBox.vgrow="ALWAYS">
+            <Button fx:id="btnHome" text="⌂  Home"
+                    styleClass="nav-btn-active" onAction="#showHome"/>
+            <Button text="📅  Book Appointment"
+                    styleClass="nav-btn" onAction="#showBookAppointment"/>
+            <Button text="🗓  My Appointments"
+                    styleClass="nav-btn" onAction="#showMyAppointments"/>
+            <Button text="📋  Health Records"
+                    styleClass="nav-btn" onAction="#showHealthRecords"/>
+            <Button text="👤  My Profile"
+                    styleClass="nav-btn" onAction="#showProfile"/>
+        </VBox>
+
+        <!-- Logout -->
+        <Button text="⏻  Logout" styleClass="nav-logout"
+                onAction="#handleLogout"/>
+
+    </VBox>
+
+    <!-- MAIN CONTENT -->
+    <StackPane HBox.hgrow="ALWAYS" styleClass="content-area">
+        <VBox fx:id="contentArea" spacing="0"/>
+    </StackPane>
+
+</HBox>
